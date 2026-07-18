@@ -1,0 +1,6 @@
+[project]
+name = "learn-redis"
+version = "0.1.0"
+description = "Mini Redis CLI implemented with custom data structures"
+requires-python = ">=3.8"
+dependencies = []
