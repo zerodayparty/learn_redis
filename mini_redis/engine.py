@@ -36,13 +36,17 @@ class MiniRedisEngine:  # Mini Redis의 핵심 데이터 처리 엔진이다.
         # 새 key-value가 차지할 공식 메모리를 계산한다.
         new_memory = self._entry_memory(key, value)  
         # len(key.encode("utf-8")) + len(value.encode("utf-8"))  # UTF-8 바이트 길이를 더해서 return한다.
+        # UTF-8 이므로 영어와 숫자는 1, 한국어는 3 바이트의 공간을 차지함.
         
         if self._maxmemory > 0 and new_memory > self._maxmemory:    # 단일 엔트리 자체가 제한보다 크면 저장할 수 없다.
             return "OOM"                                            # 메모리 초과 상황이라고 알려준다.
         
+        
+        # 이미 있는지 hash를 통해 찾아보고 있으면 '옵션1', 없으면 '옵션2'
         lru_node = self._data.get(key)  # Hash Map에서 기존 LRU 노드 주소를 찾는다.
         
-        if lru_node is not None:  # 기존 LRU 노드가 있으면 덮어쓰기 흐름이다.
+        # 옵션 1: 기존 LRU 노드가 있으면 덮어쓰기 흐름이다.
+        if lru_node is not None:  
             entry = lru_node.data  # LRU 노드 안에서 실제 Entry를 꺼낸다.
             self._used_memory = self._used_memory - self._entry_memory(entry.key, entry.value)  # 기존 메모리 사용량을 뺀다.
             entry.value = value  # 기존 값을 새 값으로 바꾼다.
@@ -50,7 +54,8 @@ class MiniRedisEngine:  # Mini Redis의 핵심 데이터 처리 엔진이다.
             self._lru.move_to_front(lru_node)  # 같은 LRU 노드를 가장 최근 사용 위치로 옮긴다.
             self._used_memory = self._used_memory + new_memory  # 새 메모리 사용량을 더한다.
         
-        else:  # 기존 키가 없으면 새로 저장하는 흐름이다.
+        # 옵션 2: 기존 키가 없으면 새로 저장하는 흐름이다.
+        else:  
             entry = Entry(key, value)  # 새 key-value를 담은 Entry를 만든다.
             lru_node = self._lru.insert_front(entry)  # Entry를 담은 LRU 노드를 Head에 넣는다.
             self._data.put(key, lru_node)  # Hash Map에 key와 LRU 노드 주소를 저장한다.

@@ -13,18 +13,18 @@ class DynamicArray:  # 직접 만든 동적 배열 클래스다.
         return self._capacity  # 현재 준비된 칸 수를 반환한다.
 
     def append(self, value):  # 배열 맨 뒤에 값을 추가한다.
-        if self._size >= self._capacity:  # 빈 칸이 없으면 배열을 키워야 한다.
-            self._resize(self._capacity * 2)  # 용량을 2배로 늘린다.
-        self._items[self._size] = value  # 맨 뒤 빈 칸에 값을 넣는다.
-        self._size = self._size + 1  # 실제 데이터 개수를 1 늘린다.
+        if self._size >= self._capacity:        # 빈 칸이 없으면 배열을 키워야 한다.
+            self._resize(self._capacity * 2)    # 용량을 2배로 늘린다.
+        self._items[self._size] = value         # 맨 뒤 빈 칸에 값을 넣는다.
+        self._size = self._size + 1             # 실제 데이터 개수를 1 늘린다.
 
-    def get(self, index):  # 원하는 위치의 값을 꺼낸다.
-        self._check_index(index)  # 위치가 올바른지 먼저 확인한다.
-        return self._items[index]  # 해당 위치의 값을 반환한다.
+    def get(self, index):                   # 원하는 위치의 값을 꺼낸다.
+        self._check_index(index)            # 위치가 올바른지 먼저 확인한다.
+        return self._items[index]           # 해당 위치의 값을 반환한다.
 
-    def set(self, index, value):  # 원하는 위치의 값을 바꾼다.
-        self._check_index(index)  # 위치가 올바른지 먼저 확인한다.
-        self._items[index] = value  # 해당 위치에 새 값을 넣는다.
+    def set(self, index, value):            # 원하는 위치의 값을 바꾼다.
+        self._check_index(index)            # 위치가 올바른지 먼저 확인한다.
+        self._items[index] = value      # 해당 위치에 새 값을 넣는다.
 
     def remove_at(self, index):  # 원하는 위치의 값을 삭제한다.
         self._check_index(index)  # 위치가 올바른지 먼저 확인한다.

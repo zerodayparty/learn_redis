@@ -20,15 +20,22 @@ class HashMap:  # dict 없이 직접 만든 해시맵 클래스다.
         return self._size  # 현재 저장 개수를 반환한다.
 
     def put(self, key, value):  # 키에 값을 저장하거나 기존 값을 바꾼다.
-        node = self._find_node(key)  # 이미 같은 키가 있는지 먼저 찾는다.
+        node = self._find_node(key)  # 넣기 전에 이미 같은 키가 있는지 먼저 찾는다.
+
         if node is not None:  # 같은 키가 있으면 새로 추가하지 않고 값만 바꾼다.
             old_value = node.data.value  # 기존 값을 잠깐 저장한다.
             node.data.value = value  # 기존 엔트리의 값을 새 값으로 바꾼다.
             return old_value  # 바뀌기 전 값을 반환한다.
+
+        # 🔥 로드 팩터가 0.75를 넘는지 확인하는 로직 (별도 함수분리가 가능해보인다.)
+            # ⚠️ 로드 팩터: 버킷이 꽉 차는 것이 문제라기 보다는 충돌이 많아져 체이닝 DLL이 길어지는 것을 막기 위해 확장
         if (self._size + 1) / self._capacity > 0.75:  # 추가 후 로드 팩터가 0.75를 넘는지 본다.
             self._resize(self._capacity * 2)  # 버킷 개수를 2배로 늘린다.
+        
         self._put_new_entry(key, value)  # 새 키와 값을 버킷에 넣는다.
+        
         return None  # 기존 값이 없었다고 알려준다.
+
 
     def get(self, key):  # 키로 값을 조회한다.
         node = self._find_node(key)  # 키가 들어 있는 노드를 찾는다.
@@ -71,13 +78,19 @@ class HashMap:  # dict 없이 직접 만든 해시맵 클래스다.
             index = index + 1  # 다음 버킷 위치로 이동한다.
         return buckets  # 완성된 버킷 배열을 반환한다.
 
-    def _hash(self, key):  # 문자열 키를 숫자로 바꾸는 직접 만든 해시 함수다.
-        value = 0  # 해시 계산값을 0에서 시작한다.
-        index = 0  # 문자열 첫 글자부터 계산한다.
-        while index < len(key):  # 문자열 길이만큼 반복한다.
+
+    # 🔥 해시 함수! = 문자열 키를 숫자로 바꾸는 직접 만든 해시 함수다.
+    def _hash(self, key): 
+        value = 0                   # 해시 계산값을 0에서 시작한다.
+        index = 0                   # 문자열 첫 글자부터 계산한다.
+        while index < len(key):     # 문자열 길이만큼 반복한다.
             value = (value * 31 + ord(key[index])) & 0x7fffffff  # 이전 값과 글자 코드를 섞는다.
-            index = index + 1  # 다음 글자로 이동한다.
-        return value  # 계산된 해시 숫자를 반환한다.
+                # 왜 31을 곱할까? / 31은 소수이고, 곱셈 결과가 잘 퍼지게 만드는 역할을 한다.
+                # 0x7fffffff는 16진수이며 10진수로는 2,147,483,647  /  0부터 2,147,483,647 사이의 값으로 제한
+            index = index + 1       # 다음 글자로 이동한다.
+        return value                # 계산된 해시 숫자를 반환한다.
+
+
 
     def _bucket_index(self, key):  # 키가 들어갈 버킷 번호를 계산한다.
         return self._hash(key) % self._capacity  # 해시값을 버킷 개수로 나눈 나머지를 쓴다.
@@ -96,7 +109,9 @@ class HashMap:  # dict 없이 직접 만든 해시맵 클래스다.
 
     def _put_new_entry(self, key, value):  # 새 키와 값을 버킷에 추가한다.
         bucket = self._bucket_for_key(key)  # 새 키가 들어갈 버킷을 찾는다.
+        
         bucket.insert_back(HashEntry(key, value))  # 버킷 연결 리스트 뒤에 새 엔트리를 넣는다.
+        
         self._size = self._size + 1  # 전체 저장 개수를 1 늘린다.
 
     def _resize(self, new_capacity):  # 버킷 개수를 늘리고 기존 데이터를 다시 배치한다.
