@@ -34,6 +34,7 @@ class MiniRedisTest(unittest.TestCase):  # Mini Redis 전체 기능 테스트 �
 
     def test_hash_map_resize_preserves_lru_node_identity(self):  # 버킷 확장 뒤에도 LRU 노드 주소가 유지되는지 확인한다.
         redis = MiniRedis()  # Hash Map 확장을 검사할 새 Mini Redis를 만든다.
+        self.assertIsInstance(redis._store._data._buckets, list)  # 보너스 동적 배열 대신 Python list를 쓰는지 확인한다.
         self.assertEqual(redis.execute("SET key:0 value:0"), "OK")  # 주소를 기억할 첫 데이터를 저장한다.
         first_node = redis._store._data.get("key:0")  # 첫 데이터의 LRU 노드 주소를 기억한다.
         number = 1  # 다음에 저장할 키 번호를 1부터 시작한다.

@@ -1,4 +1,3 @@
-from mini_redis.dynamic_array import DynamicArray  # 직접 만든 동적 배열을 가져온다.
 from mini_redis.doubly_linked_list import DoublyLinkedList  # 직접 만든 이중 연결 리스트를 가져온다.
 
 
@@ -62,7 +61,7 @@ class HashMap:  # dict 없이 직접 만든 해시맵 클래스다.
         result = []  # 키를 담을 빈 파이썬 list를 만든다. (파이썬 기본 list는 dict/set이 아니다)
         bucket_index = 0  # 첫 번째 버킷부터 확인한다.
         while bucket_index < self._capacity:  # 모든 버킷을 검사한다.
-            bucket = self._buckets.get(bucket_index)  # 현재 버킷을 꺼낸다.
+            bucket = self._buckets[bucket_index]  # Python list에서 현재 버킷을 꺼낸다.
             node = bucket.head  # 현재 버킷의 첫 노드부터 본다.
             while node is not None:  # 버킷 연결 리스트를 끝까지 돈다.
                 result.append(node.data.key)  # 현재 엔트리의 키를 list에 넣는다.
@@ -71,7 +70,7 @@ class HashMap:  # dict 없이 직접 만든 해시맵 클래스다.
         return result  # 키 목록 list를 반환한다.
 
     def _create_buckets(self, capacity):  # 버킷 배열을 새로 만든다.
-        buckets = DynamicArray(capacity)  # capacity 크기까지 담을 동적 배열을 만든다.
+        buckets = []  # 버킷을 담을 빈 Python list를 만든다.
         index = 0  # 0번 버킷부터 채운다.
         while index < capacity:  # 필요한 버킷 개수만큼 반복한다.
             buckets.append(DoublyLinkedList())  # 각 버킷은 체이닝용 연결 리스트다.
@@ -96,7 +95,7 @@ class HashMap:  # dict 없이 직접 만든 해시맵 클래스다.
         return self._hash(key) % self._capacity  # 해시값을 버킷 개수로 나눈 나머지를 쓴다.
 
     def _bucket_for_key(self, key):  # 키가 들어갈 실제 버킷을 꺼낸다.
-        return self._buckets.get(self._bucket_index(key))  # 계산된 버킷 번호의 연결 리스트를 반환한다.
+        return self._buckets[self._bucket_index(key)]  # Python list에서 계산된 버킷 번호의 연결 리스트를 반환한다.
 
     def _find_node(self, key):  # 키가 들어 있는 연결 리스트 노드를 찾는다.
         bucket = self._bucket_for_key(key)  # 키가 있을 가능성이 있는 버킷을 찾는다.
@@ -122,7 +121,7 @@ class HashMap:  # dict 없이 직접 만든 해시맵 클래스다.
         self._size = 0  # 다시 넣으면서 개수를 새로 세기 위해 0으로 둔다.
         bucket_index = 0  # 기존 첫 버킷부터 옮긴다.
         while bucket_index < old_capacity:  # 기존 모든 버킷을 검사한다.
-            bucket = old_buckets.get(bucket_index)  # 기존 버킷 하나를 꺼낸다.
+            bucket = old_buckets[bucket_index]  # Python list에서 기존 버킷 하나를 꺼낸다.
             node = bucket.head  # 기존 버킷의 첫 노드부터 본다.
             while node is not None:  # 기존 버킷의 모든 엔트리를 옮긴다.
                 self._put_new_entry(node.data.key, node.data.value)  # 새 버킷 구조에 다시 저장한다.
