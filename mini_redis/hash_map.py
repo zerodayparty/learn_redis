@@ -70,12 +70,12 @@ class HashMap:  # dict 없이 직접 만든 해시맵 클래스다.
         return result  # 키 목록 list를 반환한다.
 
     def _create_buckets(self, capacity):  # 버킷 배열을 새로 만든다.
-        buckets = []  # 버킷을 담을 빈 Python list를 만든다.
-        index = 0  # 0번 버킷부터 채운다.
-        while index < capacity:  # 필요한 버킷 개수만큼 반복한다.
+        buckets = []                      # 버킷을 담을 빈 Python list를 만든다.
+        index = 0                         # 0번 버킷부터 채운다.
+        while index < capacity:           # 필요한 버킷 개수만큼 반복한다.
             buckets.append(DoublyLinkedList())  # 각 버킷은 체이닝용 연결 리스트다.
-            index = index + 1  # 다음 버킷 위치로 이동한다.
-        return buckets  # 완성된 버킷 배열을 반환한다.
+            index = index + 1             # 다음 버킷 위치로 이동한다.
+        return buckets                    # 완성된 버킷 배열을 반환한다.
 
 
     # 🔥 해시 함수! = 문자열 키를 숫자로 바꾸는 직접 만든 해시 함수다.
@@ -90,26 +90,25 @@ class HashMap:  # dict 없이 직접 만든 해시맵 클래스다.
         return value                # 계산된 해시 숫자를 반환한다.
 
 
+    def _bucket_index(self, key):                    # 키가 들어갈 버킷 번호를 계산한다.
+        return self._hash(key) % self._capacity      # '해시값'을 '현재 버킷 개수'로 나눈 '나머지'를 쓴다.
 
-    def _bucket_index(self, key):  # 키가 들어갈 버킷 번호를 계산한다.
-        return self._hash(key) % self._capacity  # 해시값을 버킷 개수로 나눈 나머지를 쓴다.
-
-    def _bucket_for_key(self, key):  # 키가 들어갈 실제 버킷을 꺼낸다.
+    def _bucket_for_key(self, key):                  # 키가 들어갈 실제 버킷을 꺼낸다.
         return self._buckets[self._bucket_index(key)]  # Python list에서 계산된 버킷 번호의 연결 리스트를 반환한다.
 
-    def _find_node(self, key):  # 키가 들어 있는 연결 리스트 노드를 찾는다.
+    def _find_node(self, key):              # 키가 들어 있는 연결 리스트 노드를 찾는다.
         bucket = self._bucket_for_key(key)  # 키가 있을 가능성이 있는 버킷을 찾는다.
-        node = bucket.head  # 버킷 첫 노드부터 검사한다.
-        while node is not None:  # 버킷 끝까지 반복한다.
-            if node.data.key == key:  # 현재 노드의 키가 찾는 키인지 확인한다.
-                return node  # 찾은 노드를 반환한다.
-            node = node.next  # 다음 노드로 이동한다.
-        return None  # 찾지 못하면 None을 반환한다.
+        node = bucket.head                  # 버킷 첫 노드부터 검사한다.
+        while node is not None:             # 버킷 끝까지 반복한다.
+            if node.data.key == key:        # 현재 노드의 키가 찾는 키인지 확인한다.
+                return node                 # 찾은 노드를 반환한다.
+            node = node.next                # 다음 노드로 이동한다.
+        return None                         # 찾지 못하면 None을 반환한다.
 
-    def _put_new_entry(self, key, value):  # 새 키와 값을 버킷에 추가한다.
+    def _put_new_entry(self, key, value):   # 새 키와 값을 버킷에 추가한다.
         bucket = self._bucket_for_key(key)  # 새 키가 들어갈 버킷을 찾는다.
         
-        bucket.insert_back(HashEntry(key, value))  # 버킷 연결 리스트 뒤에 새 엔트리를 넣는다.
+        bucket.insert_front(HashEntry(key, value))  # 버킷 연결 리스트 앞에 새 엔트리를 넣는다.
         
         self._size = self._size + 1  # 전체 저장 개수를 1 늘린다.
 
