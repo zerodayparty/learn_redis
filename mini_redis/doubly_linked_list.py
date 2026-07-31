@@ -14,27 +14,32 @@ class DoublyLinkedList:  # 앞뒤로 이동 가능한 연결 리스트 클래스
     def size(self):  # 노드 개수를 알려준다.
         return self._size  # 현재 노드 개수를 반환한다.
 
-    def insert_front(self, data):  # 데이터를 맨 앞에 넣는다.
-        node = ListNode(data)  # 새 데이터를 담은 노드를 만든다.
-        node.next = self.head  # 새 노드 뒤를 기존 head로 연결한다.
-        if self.head is not None:  # 기존 head가 있으면 앞 연결을 바꿔야 한다.
-            self.head.prev = node  # 기존 head의 앞을 새 노드로 연결한다.
-        self.head = node  # 새 노드를 head로 바꾼다.
-        if self.tail is None:  # 리스트가 비어 있었다면 tail도 비어 있다.
-            self.tail = node  # 새 노드를 tail로도 설정한다.
-        self._size = self._size + 1  # 노드 개수를 1 늘린다.
-        return node  # 나중에 빠르게 삭제할 수 있게 노드를 반환한다.
+    def insert_front(self, data):       # 데이터를 맨 앞에 넣는다.
+        node = ListNode(data)           # 새 데이터를 담은 노드를 만든다.
+        node.next = self.head           # 새 노드 뒤를 기존 head로 연결한다.
+        
+        if self.head is not None:       # 기존 head가 있으면 앞 연결을 바꿔야 한다.
+            self.head.prev = node       # 기존 head의 앞을 새 노드로 연결한다.
+        self.head = node                # 새 노드를 head로 바꾼다.
+        
+        if self.tail is None:           # 리스트가 비어 있었다면 tail도 비어 있다.
+            self.tail = node            # 새 노드를 tail로도 설정한다.
+        self._size = self._size + 1     # 노드 개수를 1 늘린다.
+        return node                     # 나중에 빠르게 삭제할 수 있게 노드를 반환한다.
 
-    def insert_back(self, data):  # 데이터를 맨 뒤에 넣는다.
-        node = ListNode(data)  # 새 데이터를 담은 노드를 만든다.
-        node.prev = self.tail  # 새 노드 앞을 기존 tail로 연결한다.
-        if self.tail is not None:  # 기존 tail이 있으면 뒤 연결을 바꿔야 한다.
-            self.tail.next = node  # 기존 tail의 뒤를 새 노드로 연결한다.
-        self.tail = node  # 새 노드를 tail로 바꾼다.
-        if self.head is None:  # 리스트가 비어 있었다면 head도 비어 있다.
-            self.head = node  # 새 노드를 head로도 설정한다.
-        self._size = self._size + 1  # 노드 개수를 1 늘린다.
-        return node  # 나중에 빠르게 삭제할 수 있게 노드를 반환한다.
+    def insert_back(self, data):        # 데이터를 맨 뒤에 넣는다.
+        node = ListNode(data)           # 새 데이터를 담은 노드를 만든다.
+        node.prev = self.tail           # 새 노드 앞을 기존 tail로 연결한다.
+
+        if self.tail is not None:       # 기존 tail이 있으면 뒤 연결을 바꿔야 한다.
+            self.tail.next = node       # 기존 tail의 뒤를 새 노드로 연결한다.
+        self.tail = node                # 새 노드를 tail로 바꾼다.
+        
+        if self.head is None:           # 리스트가 비어 있었다면 head도 비어 있다.
+            self.head = node            # 새 노드를 head로도 설정한다.
+        self._size = self._size + 1     # 노드 개수를 1 늘린다.
+        
+        return node                     # 나중에 빠르게 삭제할 수 있게 노드를 반환한다.
 
     def remove_front(self):  # 맨 앞 노드를 삭제한다.
         if self.head is None:  # 삭제할 head가 없으면 빈 리스트다.

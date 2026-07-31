@@ -8,7 +8,9 @@ class MiniRedis:  # CLI 명령어 문자열을 실행하는 Mini Redis 클래스
         self._store = MiniRedisEngine(time_func)  # 실제 데이터는 Engine이 관리하게 한다.
 
     def execute(self, line):  # 사용자 입력 한 줄을 실행하고 출력 문자열을 만든다.
+        
         text = line.strip()  # 앞뒤 공백을 제거한다.
+
         if text == "":  # 빈 줄이면 실행할 명령이 없다.
             return ""  # 아무 출력도 하지 않는다.
         try:  # 따옴표 파싱은 실패할 수 있으므로 안전하게 감싼다.
@@ -17,7 +19,9 @@ class MiniRedis:  # CLI 명령어 문자열을 실행하는 Mini Redis 클래스
             return "(error) ERR syntax error"  # 문법 에러를 Redis 스타일로 반환한다.
         if len(parts) == 0:  # 파싱 결과가 비어 있으면 실행할 명령이 없다.
             return ""  # 아무 출력도 하지 않는다.
+        
         command = parts[0].upper()  # 명령어는 대소문자 구분 없이 처리하기 위해 대문자로 바꾼다.
+        
         if command == "SET":  # SET 명령인지 확인한다.
             return self._execute_set(parts)  # SET 전용 처리 함수로 넘긴다.
         if command == "GET":  # GET 명령인지 확인한다.
@@ -38,14 +42,18 @@ class MiniRedis:  # CLI 명령어 문자열을 실행하는 Mini Redis 클래스
             return self._execute_expire(parts)  # EXPIRE 전용 처리 함수로 넘긴다.
         if command == "TTL":  # TTL 명령인지 확인한다.
             return self._execute_ttl(parts)  # TTL 전용 처리 함수로 넘긴다.
+        
         return "(error) ERR unknown command '" + parts[0] + "'"  # 모르는 명령어 에러를 반환한다.
 
     def _execute_set(self, parts):  # SET key value 명령을 처리한다.
         if len(parts) != 3:  # SET은 명령어, 키, 값 총 3개 토큰이어야 한다.
             return self._wrong_args("SET")  # 인자 개수 오류를 반환한다.
+        
         result = self._store.set_value(parts[1], parts[2])  # 저장소에 키와 값을 저장한다.
+        
         if result == "OOM":  # 저장소가 메모리 초과를 알려준 경우다.
             return "(error) OOM command not allowed when used_memory > 'maxmemory'"  # OOM 에러를 반환한다.
+        
         return "OK"  # SET 성공 결과를 반환한다.
 
     def _execute_get(self, parts):  # GET key 명령을 처리한다.
@@ -109,9 +117,12 @@ class MiniRedis:  # CLI 명령어 문자열을 실행하는 Mini Redis 클래스
     def _execute_expire(self, parts):  # EXPIRE key seconds 명령을 처리한다.
         if len(parts) != 3:  # EXPIRE는 명령어, 키, 초 총 3개 토큰이어야 한다.
             return self._wrong_args("EXPIRE")  # 인자 개수 오류를 반환한다.
+        
         seconds = self._parse_integer(parts[2])  # seconds 값을 정수로 파싱한다.
+        
         if seconds is None:  # 정수 파싱에 실패한 경우다.
             return self._integer_error()  # 정수 에러를 반환한다.
+        
         return self._integer(self._store.expire(parts[1], seconds))  # TTL 설정 결과를 Redis 스타일 정수로 반환한다.
 
     def _execute_ttl(self, parts):  # TTL key 명령을 처리한다.
@@ -145,15 +156,20 @@ class MiniRedis:  # CLI 명령어 문자열을 실행하는 Mini Redis 클래스
 
 def main():  # CLI 프로그램의 시작 함수다.
     redis = MiniRedis()  # Mini Redis 실행기를 만든다.
+    
     while True:  # 사용자가 종료할 때까지 계속 입력을 받는다.
         try:  # 키보드 입력은 종료 신호가 올 수 있으므로 안전하게 감싼다.
             line = input("mini-redis> ")  # 프롬프트를 보여주고 한 줄을 입력받는다.
+
         except EOFError:  # Ctrl+D 같은 입력 종료가 들어온 경우다.
             print()  # 프롬프트 줄을 깔끔하게 끝낸다.
             return  # 프로그램을 종료한다.
+        
         if line.strip().lower() in ("exit", "quit"):  # exit 또는 quit이면 종료한다.
             return  # 프로그램을 종료한다.
+
         output = redis.execute(line)  # 입력한 명령어를 실행한다.
+        
         if output != "":  # 출력할 내용이 있을 때만 화면에 찍는다.
             print(output)  # 실행 결과를 출력한다.
 

@@ -60,6 +60,11 @@ class MiniRedisEngine:  # Mini Redis의 핵심 데이터 처리 엔진이다.
             lru_node = self._lru.insert_front(entry)  # Entry를 담은 LRU 노드를 Head에 넣는다.
             self._data.put(key, lru_node)  # Hash Map에 key와 LRU 노드 주소를 저장한다.
             self._used_memory = self._used_memory + new_memory  # 새 메모리 사용량을 더한다.
+        
+        # 🔥 SET 완료 후 메모리 초과 검사
+        # ⚠️ 왜 SET insert 전에 미리 계산을 하는 로직이 아닌가? 
+            # = 요구사항이 “SET 이후 전체 메모리가 초과하면 LRU를 제거한다”라고 정했기 때문이다.
+            # 문제가 된다면 SET 하기 전에 미리 계산하는 쪽으로 바꿀 수 있다!!!
         self._evict_until_within_limit()  # 메모리 제한을 넘으면 LRU부터 제거한다.
         
         return "OK"  # 정상 저장되었다고 알려준다.
@@ -127,6 +132,8 @@ class MiniRedisEngine:  # Mini Redis의 핵심 데이터 처리 엔진이다.
         return self._used_memory, self._maxmemory, self._evicted_keys  # 사용량, 제한, 제거 개수를 반환한다.
 
 
+    # ========================================================================
+
     # EXPIRE
     def expire(self, key, seconds):         # EXPIRE 명령의 실제 TTL 설정을 처리한다.
         self.purge_expired()                # 먼저 만료된 키들을 정리한다.
@@ -179,9 +186,12 @@ class MiniRedisEngine:  # Mini Redis의 핵심 데이터 처리 엔진이다.
         item = self._ttl_heap.peek()  # 가장 빨리 만료되는 힙 아이템을 본다. (expire_at, key) 튜플이다.
         
         while item is not None and item[0] <= now:  # item[0]이 expire_at이다. 만료된 아이템이 남아 있으면 반복한다.
+            
             item = self._ttl_heap.pop()  # 만료 후보를 힙에서 꺼낸다. 역시 (expire_at, key) 튜플이다.
+
             expire_at = item[0]  # 튜플의 첫 번째 값이 만료 시각이다.
             key = item[1]  # 튜플의 두 번째 값이 키 이름이다.
+            
             lru_node = self._data.get(key)  # Hash Map에 아직 같은 키의 LRU 노드가 있는지 확인한다.
         
             if lru_node is not None:  # LRU 노드가 남아 있을 때만 Entry를 확인한다.
@@ -205,7 +215,6 @@ class MiniRedisEngine:  # Mini Redis의 핵심 데이터 처리 엔진이다.
 
         self._used_memory = self._used_memory - self._entry_memory(entry.key, entry.value)  # 공식 메모리 사용량을 줄인다.
 
-        # 🔥 이거는 왜 해주는 것일까???
         if count_eviction:  # LRU 제거로 삭제된 경우에만 카운트를 올린다.
             self._evicted_keys = self._evicted_keys + 1  # 제거된 키 개수를 1 늘린다.
 
