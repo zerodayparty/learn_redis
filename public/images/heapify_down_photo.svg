@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200">
+  <defs>
+    <style>
+      .title { font: 700 48px 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; fill: #10243e; }
+      .subtitle { font: 500 24px 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; fill: #49647f; }
+      .step { font: 700 28px 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; fill: #10243e; }
+      .body { font: 500 20px 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; fill: #263b53; }
+      .small { font: 500 16px 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; fill: #49647f; }
+      .formula { font: 700 18px 'SFMono-Regular', Menlo, monospace; fill: #263b53; }
+      .nodeText { font: 700 17px 'SFMono-Regular', Menlo, monospace; fill: #10243e; text-anchor: middle; dominant-baseline: middle; }
+      .index { font: 600 14px 'SFMono-Regular', Menlo, monospace; fill: #64748b; text-anchor: middle; }
+      .cellText { font: 700 14px 'SFMono-Regular', Menlo, monospace; fill: #10243e; text-anchor: middle; dominant-baseline: middle; }
+      .edge { stroke: #94a3b8; stroke-width: 3; }
+      .arrow { stroke: #f97316; stroke-width: 6; fill: none; marker-end: url(#arrowHead); }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; rx: 22; }
+      .normal { fill: #dbeafe; stroke: #2563eb; stroke-width: 3; }
+      .moving { fill: #fed7aa; stroke: #ea580c; stroke-width: 5; }
+      .child { fill: #ede9fe; stroke: #7c3aed; stroke-width: 4; }
+      .done { fill: #dcfce7; stroke: #16a34a; stroke-width: 4; }
+      .removed { fill: #fee2e2; stroke: #dc2626; stroke-width: 4; }
+      .formulaBox { fill: #f8fafc; stroke: #94a3b8; stroke-width: 2; rx: 14; }
+    </style>
+    <marker id="arrowHead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#f97316"/>
+    </marker>
+  </defs>
+
+  <rect width="1920" height="1200" fill="#eef5fb"/>
+  <text x="70" y="76" class="title">_heapify_down: 루트의 큰 값이 아래로 내려가는 과정</text>
+  <text x="72" y="116" class="subtitle">pop() → 마지막 기록을 루트로 이동 → 더 작은 자식과 반복 교환 → 최소 힙 복구</text>
+  <rect x="1420" y="42" width="430" height="72" class="formulaBox"/>
+  <text x="1442" y="72" class="small">노드 표기: expire_at : key</text>
+  <circle cx="1460" cy="94" r="10" class="moving"/><text x="1480" y="100" class="small">이동 노드</text>
+  <circle cx="1600" cy="94" r="10" class="child"/><text x="1620" y="100" class="small">선택 자식</text>
+  <circle cx="1735" cy="94" r="10" class="removed"/><text x="1755" y="100" class="small">삭제 루트</text>
+
+  <rect x="35" y="150" width="445" height="790" class="card"/>
+  <rect x="500" y="150" width="445" height="790" class="card"/>
+  <rect x="965" y="150" width="445" height="790" class="card"/>
+  <rect x="1430" y="150" width="455" height="790" class="card"/>
+
+  <!-- STEP 1 -->
+  <text x="62" y="195" class="step">1. 루트 삭제 후 이동</text>
+  <text x="62" y="228" class="body">current = 0, n = 6</text>
+  <text x="62" y="258" class="small">5:A를 꺼내고 마지막 30:G를 루트에 둔다.</text>
+  <circle cx="94" cy="304" r="29" class="removed"/><text x="94" y="304" class="nodeText">5:A</text>
+  <line x1="72" y1="282" x2="116" y2="326" stroke="#dc2626" stroke-width="5"/>
+  <line x1="257" y1="326" x2="170" y2="396" class="edge"/><line x1="257" y1="326" x2="344" y2="396" class="edge"/>
+  <line x1="170" y1="396" x2="115" y2="474" class="edge"/><line x1="170" y1="396" x2="225" y2="474" class="edge"/>
+  <line x1="344" y1="396" x2="289" y2="474" class="edge"/>
+  <circle cx="257" cy="326" r="34" class="moving"/><text x="257" y="326" class="nodeText">30:G</text>
+  <circle cx="170" cy="396" r="31" class="normal"/><text x="170" y="396" class="nodeText">10:B</text>
+  <circle cx="344" cy="396" r="31" class="child"/><text x="344" y="396" class="nodeText">8:C</text>
+  <circle cx="115" cy="474" r="31" class="normal"/><text x="115" y="474" class="nodeText">20:D</text>
+  <circle cx="225" cy="474" r="31" class="normal"/><text x="225" y="474" class="nodeText">15:E</text>
+  <circle cx="289" cy="474" r="31" class="normal"/><text x="289" y="474" class="nodeText">12:F</text>
+  <path d="M275 352 C292 372 312 388 325 392" class="arrow"/>
+  <text x="305" y="525" class="small">더 작은 자식 8:C 선택</text>
+  <text x="68" y="585" class="small">index</text>
+  <g transform="translate(68,602)">
+    <text x="24" y="-10" class="index">0</text><text x="72" y="-10" class="index">1</text><text x="120" y="-10" class="index">2</text><text x="168" y="-10" class="index">3</text><text x="216" y="-10" class="index">4</text><text x="264" y="-10" class="index">5</text>
+    <rect x="0" y="0" width="48" height="48" class="moving"/><rect x="48" y="0" width="48" height="48" class="normal"/><rect x="96" y="0" width="48" height="48" class="child"/><rect x="144" y="0" width="48" height="48" class="normal"/><rect x="192" y="0" width="48" height="48" class="normal"/><rect x="240" y="0" width="48" height="48" class="normal"/>
+    <text x="24" y="24" class="cellText">30:G</text><text x="72" y="24" class="cellText">10:B</text><text x="120" y="24" class="cellText">8:C</text><text x="168" y="24" class="cellText">20:D</text><text x="216" y="24" class="cellText">15:E</text><text x="264" y="24" class="cellText">12:F</text>
+  </g>
+  <rect x="62" y="690" width="390" height="185" class="formulaBox"/>
+  <text x="82" y="724" class="formula">left = 2×0 + 1 = 1</text>
+  <text x="82" y="757" class="formula">right = 2×0 + 2 = 2</text>
+  <text x="82" y="790" class="formula">min(30, 10, 8) → index 2</text>
+  <text x="82" y="832" class="body">swap(0, 2)</text>
+
+  <!-- STEP 2 -->
+  <text x="527" y="195" class="step">2. 첫 번째 교환</text>
+  <text x="527" y="228" class="body">current = 2, n = 6</text>
+  <text x="527" y="258" class="small">30:G가 index 2로 내려왔다.</text>
+  <line x1="722" y1="326" x2="635" y2="396" class="edge"/><line x1="722" y1="326" x2="809" y2="396" class="edge"/>
+  <line x1="635" y1="396" x2="580" y2="474" class="edge"/><line x1="635" y1="396" x2="690" y2="474" class="edge"/>
+  <line x1="809" y1="396" x2="754" y2="474" class="edge"/>
+  <circle cx="722" cy="326" r="31" class="normal"/><text x="722" y="326" class="nodeText">8:C</text>
+  <circle cx="635" cy="396" r="31" class="normal"/><text x="635" y="396" class="nodeText">10:B</text>
+  <circle cx="809" cy="396" r="34" class="moving"/><text x="809" y="396" class="nodeText">30:G</text>
+  <circle cx="580" cy="474" r="31" class="normal"/><text x="580" y="474" class="nodeText">20:D</text>
+  <circle cx="690" cy="474" r="31" class="normal"/><text x="690" y="474" class="nodeText">15:E</text>
+  <circle cx="754" cy="474" r="31" class="child"/><text x="754" y="474" class="nodeText">12:F</text>
+  <path d="M798 427 C788 445 774 458 768 462" class="arrow"/>
+  <text x="695" y="525" class="small">유일한 자식 index 5 선택</text>
+  <text x="533" y="585" class="small">index</text>
+  <g transform="translate(533,602)">
+    <text x="24" y="-10" class="index">0</text><text x="72" y="-10" class="index">1</text><text x="120" y="-10" class="index">2</text><text x="168" y="-10" class="index">3</text><text x="216" y="-10" class="index">4</text><text x="264" y="-10" class="index">5</text>
+    <rect x="0" y="0" width="48" height="48" class="normal"/><rect x="48" y="0" width="48" height="48" class="normal"/><rect x="96" y="0" width="48" height="48" class="moving"/><rect x="144" y="0" width="48" height="48" class="normal"/><rect x="192" y="0" width="48" height="48" class="normal"/><rect x="240" y="0" width="48" height="48" class="child"/>
+    <text x="24" y="24" class="cellText">8:C</text><text x="72" y="24" class="cellText">10:B</text><text x="120" y="24" class="cellText">30:G</text><text x="168" y="24" class="cellText">20:D</text><text x="216" y="24" class="cellText">15:E</text><text x="264" y="24" class="cellText">12:F</text>
+  </g>
+  <rect x="527" y="690" width="390" height="185" class="formulaBox"/>
+  <text x="547" y="724" class="formula">left = 2×2 + 1 = 5</text>
+  <text x="547" y="757" class="formula">right = 2×2 + 2 = 6</text>
+  <text x="547" y="790" class="formula">right 6 ≥ n 6 → 없음</text>
+  <text x="547" y="832" class="body">12 &lt; 30 → swap(2, 5)</text>
+
+  <!-- STEP 3 -->
+  <text x="992" y="195" class="step">3. 두 번째 교환</text>
+  <text x="992" y="228" class="body">current = 5, n = 6</text>
+  <text x="992" y="258" class="small">30:G가 index 5로 내려왔다.</text>
+  <line x1="1187" y1="326" x2="1100" y2="396" class="edge"/><line x1="1187" y1="326" x2="1274" y2="396" class="edge"/>
+  <line x1="1100" y1="396" x2="1045" y2="474" class="edge"/><line x1="1100" y1="396" x2="1155" y2="474" class="edge"/>
+  <line x1="1274" y1="396" x2="1219" y2="474" class="edge"/>
+  <circle cx="1187" cy="326" r="31" class="normal"/><text x="1187" y="326" class="nodeText">8:C</text>
+  <circle cx="1100" cy="396" r="31" class="normal"/><text x="1100" y="396" class="nodeText">10:B</text>
+  <circle cx="1274" cy="396" r="31" class="normal"/><text x="1274" y="396" class="nodeText">12:F</text>
+  <circle cx="1045" cy="474" r="31" class="normal"/><text x="1045" y="474" class="nodeText">20:D</text>
+  <circle cx="1155" cy="474" r="31" class="normal"/><text x="1155" y="474" class="nodeText">15:E</text>
+  <circle cx="1219" cy="474" r="34" class="moving"/><text x="1219" y="474" class="nodeText">30:G</text>
+  <text x="1045" y="525" class="small">index 5에는 자식이 없다.</text>
+  <text x="998" y="585" class="small">index</text>
+  <g transform="translate(998,602)">
+    <text x="24" y="-10" class="index">0</text><text x="72" y="-10" class="index">1</text><text x="120" y="-10" class="index">2</text><text x="168" y="-10" class="index">3</text><text x="216" y="-10" class="index">4</text><text x="264" y="-10" class="index">5</text>
+    <rect x="0" y="0" width="48" height="48" class="normal"/><rect x="48" y="0" width="48" height="48" class="normal"/><rect x="96" y="0" width="48" height="48" class="normal"/><rect x="144" y="0" width="48" height="48" class="normal"/><rect x="192" y="0" width="48" height="48" class="normal"/><rect x="240" y="0" width="48" height="48" class="moving"/>
+    <text x="24" y="24" class="cellText">8:C</text><text x="72" y="24" class="cellText">10:B</text><text x="120" y="24" class="cellText">12:F</text><text x="168" y="24" class="cellText">20:D</text><text x="216" y="24" class="cellText">15:E</text><text x="264" y="24" class="cellText">30:G</text>
+  </g>
+  <rect x="992" y="690" width="390" height="185" class="formulaBox"/>
+  <text x="1012" y="724" class="formula">left = 2×5 + 1 = 11</text>
+  <text x="1012" y="757" class="formula">right = 2×5 + 2 = 12</text>
+  <text x="1012" y="790" class="formula">11 ≥ n, 12 ≥ n</text>
+  <text x="1012" y="832" class="body">smallest == current → break</text>
+
+  <!-- STEP 4 -->
+  <text x="1457" y="195" class="step">4. 최소 힙 복구 완료</text>
+  <text x="1457" y="228" class="body">부모 값 ≤ 자식 값</text>
+  <text x="1457" y="258" class="small">가장 작은 expire_at 8:C가 루트에 있다.</text>
+  <line x1="1657" y1="326" x2="1570" y2="396" class="edge"/><line x1="1657" y1="326" x2="1744" y2="396" class="edge"/>
+  <line x1="1570" y1="396" x2="1515" y2="474" class="edge"/><line x1="1570" y1="396" x2="1625" y2="474" class="edge"/>
+  <line x1="1744" y1="396" x2="1689" y2="474" class="edge"/>
+  <circle cx="1657" cy="326" r="34" class="done"/><text x="1657" y="326" class="nodeText">8:C</text>
+  <circle cx="1570" cy="396" r="31" class="done"/><text x="1570" y="396" class="nodeText">10:B</text>
+  <circle cx="1744" cy="396" r="31" class="done"/><text x="1744" y="396" class="nodeText">12:F</text>
+  <circle cx="1515" cy="474" r="31" class="done"/><text x="1515" y="474" class="nodeText">20:D</text>
+  <circle cx="1625" cy="474" r="31" class="done"/><text x="1625" y="474" class="nodeText">15:E</text>
+  <circle cx="1689" cy="474" r="31" class="done"/><text x="1689" y="474" class="nodeText">30:G</text>
+  <text x="1480" y="540" class="body">✓ 모든 부모가 자식보다 작거나 같다.</text>
+  <text x="1463" y="585" class="small">최종 Python list</text>
+  <g transform="translate(1463,602)">
+    <text x="24" y="-10" class="index">0</text><text x="72" y="-10" class="index">1</text><text x="120" y="-10" class="index">2</text><text x="168" y="-10" class="index">3</text><text x="216" y="-10" class="index">4</text><text x="264" y="-10" class="index">5</text>
+    <rect x="0" y="0" width="48" height="48" class="done"/><rect x="48" y="0" width="48" height="48" class="done"/><rect x="96" y="0" width="48" height="48" class="done"/><rect x="144" y="0" width="48" height="48" class="done"/><rect x="192" y="0" width="48" height="48" class="done"/><rect x="240" y="0" width="48" height="48" class="done"/>
+    <text x="24" y="24" class="cellText">8:C</text><text x="72" y="24" class="cellText">10:B</text><text x="120" y="24" class="cellText">12:F</text><text x="168" y="24" class="cellText">20:D</text><text x="216" y="24" class="cellText">15:E</text><text x="264" y="24" class="cellText">30:G</text>
+  </g>
+  <rect x="1457" y="690" width="400" height="185" class="formulaBox"/>
+  <text x="1477" y="720" class="formula">left = current×2 + 1</text>
+  <text x="1477" y="752" class="formula">right = current×2 + 2</text>
+  <text x="1477" y="784" class="formula">smallest = min(current,left,right)</text>
+  <text x="1477" y="816" class="formula">same → break / different → swap</text>
+  <text x="1477" y="850" class="small">교환 후 current = smallest</text>
+
+  <rect x="35" y="970" width="1850" height="175" rx="24" fill="#10243e"/>
+  <text x="75" y="1025" font-family="Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="30" font-weight="700" fill="#ffffff">핵심 흐름</text>
+  <text x="75" y="1072" font-family="Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="25" font-weight="600" fill="#dbeafe">왼쪽·오른쪽 자식 중 더 작은 값을 선택 → 현재 값이 더 크면 교환 → 자식 위치에서 다시 비교</text>
+  <text x="75" y="1115" font-family="Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="20" fill="#bfdbfe">종료: 자식이 없거나 현재 값이 두 자식보다 작거나 같음 · 시간복잡도 O(log n)</text>
+</svg>
